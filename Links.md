@@ -1,0 +1,8 @@
+- Elasticsearch: http://localhost:8088/proxy/elasticsearch
+- MongoDb: http://localhost:8088/proxy/mongo
+- Blazegraph: http://localhost:8088/proxy/sparql/#splash
+- Portainer: http://localhost:9000
+- File upload Rest endpoint: http://localhost:8088/api/upload/swagger-ui.html#/
+- Project Rest endpoint: http://localhost:8088/api/project/swagger-ui.html#/
+- Shacl Rest endpoint: http://localhost:8088/api/shacl/swagger-ui.html#/
+- XLS2RDF Rest endpoint: http://localhost:8088//api/xls2rdf/
