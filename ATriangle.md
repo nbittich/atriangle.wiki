@@ -1,5 +1,7 @@
 # ATriangle 
-platform designed to handle RDF data.
+![](https://github.com/naterivah/atriangle/blob/master/docs/atriangle.png)
+
+_micro-service architecture designed to handle RDF data._
 ##  Core features:
 -  RDF Project creation 
 -  Upload any kind of files within a project
