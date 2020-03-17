@@ -1,0 +1,5 @@
+- Java 11
+- Maven
+- Docker
+- Docker-compose
+- Tested on a unix system with 8Gb of ram & 6 cores assigned to the docker virtual machine
