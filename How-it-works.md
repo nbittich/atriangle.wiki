@@ -1,0 +1,1 @@
+![Architecture](https://github.com/naterivah/atriangle/blob/master/docs/architecture.png)
