@@ -270,3 +270,5 @@ public class MyController implements PingControllerTrait {
 - run the main
 - run the rest-gateway `microservices/web/rest-gateway/src/main/java/tech/artcoded/atriangle/rest/RestProxyGatewayApplication.java`
 - ping the new service: http://localhost:8088/api/hello/ping or http://localhost:8088/api/hello/swagger-ui.html
+## Release
+`sh release.sh 0.1.5 0.1.6`
