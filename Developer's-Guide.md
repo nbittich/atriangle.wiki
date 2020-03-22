@@ -222,4 +222,51 @@ public class MyConsumer implements ATriangleConsumer<String, String> {
 }
 ```
 ## Create a "web" microservice
-_todo_
+- Add the following dependency:
+```
+ <dependency>
+            <groupId>tech.artcoded</groupId>
+            <artifactId>atriangle-core-rest</artifactId>
+ </dependency>
+```
+- Include the following profile:
+```
+spring:
+  application:
+    name: MyService # important for zuul
+  profiles:
+    include: kafka, zookeeper, rest
+```
+- On the main app, add the SwaggerConfig and enable discovery:
+```
+@SpringBootApplication
+@Import({KafkaConfig.class, SwaggerConfig.class})
+@EnableDiscoveryClient
+public class MyServiceApplicaton {
+  public static void main(String[] args) {
+    SpringApplication.run(MyServiceApplicaton.class, args);
+  }
+}
+```
+- Create a controller:
+```
+@CrossOriginRestController
+@ApiOperation("Hello Rest")
+@Slf4j
+public class MyController implements PingControllerTrait {
+
+  @GetMapping(path = "/hello")
+  public ResponseEntity<String> hello() {
+    return ResponseEntity.ok("hello");
+  }
+}
+```
+- add the zuul config to `common/shared-config/src/main/resources/application-zuul.yml`:
+```
+ hello:
+      path: /api/hello/**
+      serviceId: MyService # spring.application.name
+```
+- run the main
+- run the rest-gateway `microservices/web/rest-gateway/src/main/java/tech/artcoded/atriangle/rest/RestProxyGatewayApplication.java`
+- ping the new service: http://localhost:8088/api/hello/ping or http://localhost:8088/api/hello/swagger-ui.html
