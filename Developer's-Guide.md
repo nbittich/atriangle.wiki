@@ -35,7 +35,8 @@ public class MyService {
   }
   
   public void doStuff(){
-    // the first argument is the correlation id supplier, it is mainly used when you want to correlate logs
+    // the first argument is the correlation id supplier, 
+    // it is mainly used when you want to correlate logs
     loggerAction.info(IdGenerators::get,"do stuff %s", "one thing");
   }
 }
