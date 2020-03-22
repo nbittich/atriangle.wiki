@@ -127,6 +127,99 @@ public class MyService {
 ```
 - Verify the result at http://localhost:8088/proxy/elasticsearch/logsink/_search
 ## Create a "kafka" microservice
-_todo_
+### Notes
+- By adding atriangle-kafka-core and KafkaConfig, you are already able to communicate with kafka
+- To keep a certain logic, you must create you own event and let the event dispatcher dispatches it
+### Steps
+- add the following to your application.yml file:
+```
+out:
+  topic: my-event-out # topic to produce
+
+spring:
+  kafka:
+    template:
+      default-topic: my-event # topic to consume
+```
+- Add the new topics to event-dispatcher:
+    * in `microservices/kafka/event-dispatcher/src/main/resources/application.yml`:
+```
+event:
+  dispatcher:
+    # .. other
+    my-event-topic: my-event
+    my-event-topic-out: my-event-out
+```
+- Add new enums to EventType:
+```
+public enum EventType {
+ // other enums...
+  MY_EVENT,
+  MY_EVENT_OUT,
+}
+```
+- Add routing to `microservices/kafka/event-dispatcher/src/main/java/tech/artcoded/atriangle/eventdispatcher/EventDispatcherSink.java`:
+```
+  // ... others
+  @Value("${event.dispatcher.my-event-topic}")
+  private String myEventTopic;
+  @Value("${event.dispatcher.my-event-topic-out}")
+  private String myEventTopicOut;
+
+ // ...
+ optionalKafkaEvent.ifPresent(kafkaEvent -> {
+      switch (kafkaEvent.getEventType()) {
+        case MY_EVENT:
+          log.info("result of send event: {}", sendEvent.apply(myEventTopic));
+          break;
+      }
+    });
+```
+- Create a simple Consumer / Producer:
+```
+@Component
+@Slf4j
+public class MyConsumer implements ATriangleConsumer<String, String> {
+
+  private final ObjectMapperWrapper mapperWrapper;
+
+  @Value("${out.topic}")
+  @Getter
+  private String outTopic;
+
+  @Inject
+  public MyConsumer(ObjectMapperWrapper mapperWrapper) {
+    this.mapperWrapper = mapperWrapper;
+  }
+
+
+  @Override
+  public Map<String, String> consume(ConsumerRecord<String, String> record) throws Exception {
+    String kafkaEventJson = record.value();
+
+    // parse the event
+    Optional<KafkaEvent> optionalKafkaEvent = mapperWrapper.deserialize(kafkaEventJson, KafkaEvent.class);
+    KafkaEvent kafkaEvent = optionalKafkaEvent.orElseThrow(() -> new RuntimeException("event could not be parsed"));
+    Optional<MyEvent> optionalMyEvent = mapperWrapper.deserialize(kafkaEvent.getEvent(), MyEvent.class);
+    MyEvent event = optionalMyEvent.orElseThrow(() -> new RuntimeException("event could not be parsed"));
+
+    // do something useful with MyEvent
+    log.info("receive{} ", event.getMessage());
+    MyEventOut eventOut = MyEventOut.builder().message(event.getMessage()).build();
+
+    // response out
+    String eventOutId = IdGenerators.get();
+    KafkaEvent kafkaEventOut = kafkaEvent.toBuilder()
+                                                 .id(eventOutId)
+                                                 .eventType(EventType.MY_EVENT_OUT)
+                                                 .event(mapperWrapper.serialize(eventOut))
+                                                 .build();
+
+    return Map.of(eventOutId, mapperWrapper.serialize(kafkaEventOut)); // message will be send to the out topic
+  }
+
+
+}
+```
 ## Create a "web" microservice
 _todo_
