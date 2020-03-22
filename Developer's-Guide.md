@@ -37,6 +37,8 @@ public class MyService {
   public void doStuff(){
     // the first argument is the correlation id supplier, 
     // it is mainly used when you want to correlate logs
+    // the following arguments are the same as if you were
+    // using String.format("do stuff %s", "one thing");
     loggerAction.info(IdGenerators::get,"do stuff %s", "one thing");
   }
 }
