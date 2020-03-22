@@ -7,4 +7,4 @@
 * [Links](https://github.com/naterivah/atriangle/wiki/Links)
 * [Example 1: xls2rdf & sink](https://github.com/naterivah/atriangle/wiki/Example-%231---Skos-Conversion-&-Sink)
 * [Example 2: shacl validation](https://github.com/naterivah/atriangle/wiki/Example-%232:-shacl-validation-before-sink)
-* [Developer's guide](https://github.com/naterivah/atriangle/wiki/Developers-Guide)
+* [Developer's guide](https://github.com/naterivah/atriangle/wiki/Developer's-Guide)
