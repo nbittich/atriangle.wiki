@@ -1,5 +1,6 @@
 * [Home](https://github.com/naterivah/atriangle/wiki)
 * [Core Features](https://github.com/naterivah/atriangle/wiki/Core-Features)
+* [Roadmap](https://github.com/naterivah/atriangle/wiki/Roadmap)
 * [How it works](https://github.com/naterivah/atriangle/wiki/How-it-works)
 * [Minimum Requirements](https://github.com/naterivah/atriangle/wiki/Minimum-requirements)
 * [Stack](https://github.com/naterivah/atriangle/wiki/Stack)
