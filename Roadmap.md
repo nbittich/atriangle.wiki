@@ -6,10 +6,13 @@
 - stabilize api for microservices
 - bug fixing / refactoring
 - add querying / model enrichers
-- testing
 - wiki
 - Fast release strategy
 # Version 0.3.x -> 0.4.x
+- testing
+- freezing core backend api's
+- Fast release strategy
+# Version 0.4.x -> 0.5.x
 - backup / restore / reindex feature
 - prepare frontend
 - Fast release strategy
