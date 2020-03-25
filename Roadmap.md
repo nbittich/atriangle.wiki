@@ -1,11 +1,13 @@
 # Version 0.1.x -> 0.2.x
 - first core features, not stable
+- wiki
 - Fast release strategy
 # Version 0.2.x -> 0.3.x
-- stable api for microservices
+- stabilize api for microservices
 - bug fixing / refactoring
 - add querying / model enrichers
 - testing
+- wiki
 - Fast release strategy
 # Version 0.3.x -> 0.4.x
 - backup / restore / reindex feature
