@@ -6,3 +6,4 @@
 - Project Rest endpoint: http://localhost:8088/api/project/swagger-ui.html#/
 - Shacl Rest endpoint: http://localhost:8088/api/shacl/swagger-ui.html#/
 - XLS2RDF Rest endpoint: http://localhost:8088/api/xls2rdf/swagger-ui.html#/
+- Elastic Rest endpoint: http://localhost:8088/api/elastic/swagger-ui.html#/
