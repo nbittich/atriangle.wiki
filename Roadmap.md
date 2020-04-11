@@ -9,7 +9,7 @@
 - ~~wiki~~
 - ~~Fast release strategy~~
 # Version 0.3.x -> 0.4.x
-- ~~testing~~
+- ### testing
 - freezing core backend api's
 - Fast release strategy
 # Version 0.4.x -> 0.5.x
