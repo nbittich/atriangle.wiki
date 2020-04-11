@@ -7,7 +7,7 @@
 - ~~bug fixing / refactoring~~
 - ~~add querying / model enrichers~~
 - ~~wiki~~
-- Fast release strategy
+- ~~Fast release strategy~~
 # Version 0.3.x -> 0.4.x
 - ~~testing~~
 - freezing core backend api's
