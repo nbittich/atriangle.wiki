@@ -1,7 +1,7 @@
 # Version 0.1.x -> 0.2.x
 - ~~first core features, not stable~~
 - ~~wiki~~
-- Fast release strategy
+- ~~Fast release strategy~~
 # Version 0.2.x -> 0.3.x
 - ~~stabilize api for microservices~~
 - ~~bug fixing / refactoring~~
