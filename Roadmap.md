@@ -1,14 +1,14 @@
-# Version 0.1.x -> 0.2.x
+# ~~Version 0.1.x -> 0.2.x~~
 - ~~first core features, not stable~~
 - ~~wiki~~
 - ~~Fast release strategy~~
-# Version 0.2.x -> 0.3.x
+# ~~Version 0.2.x -> 0.3.x~~
 - ~~stabilize api for microservices~~
 - ~~bug fixing / refactoring~~
 - ~~add querying / model enrichers~~
 - ~~wiki~~
 - ~~Fast release strategy~~
-# Version 0.3.x -> 0.4.x
+# ~~Version 0.3.x -> 0.4.x~~
 - ~~testing~~
 - ~~Security~~
 - ~~frontend setup~~
