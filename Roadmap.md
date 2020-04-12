@@ -9,19 +9,18 @@
 - ~~wiki~~
 - ~~Fast release strategy~~
 # Version 0.3.x -> 0.4.x
-- ### testing
+- ~~testing~~
 - ~~Security~~
-- freezing core backend api's
-- Fast release strategy
-# Version 0.4.x -> 0.5.x
-- backup / restore / reindex feature
-- prepare frontend
-- Fast release strategy
-# Version 0.5.x -> 1.0.0
+- ~~Fast release strategy~~
+# Version 0.4.x -> 0.5.0
 - frontend implementation
 - testing
 - Fast release strategy
-# Version >1.0.0
+# Version 0.5.x -> 0.6.x
+- backup / restore / reindex feature
+- Fast release strategy
+# Version 0.6.0 -> 1.0.0
 - Bug fixing
+- freezing core backend api's
 - Improvements
 - Slow release strategy
