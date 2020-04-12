@@ -11,9 +11,10 @@
 # Version 0.3.x -> 0.4.x
 - ~~testing~~
 - ~~Security~~
+- ~~frontend setup~~
 - ~~Fast release strategy~~
 # Version 0.4.x -> 0.5.0
-- frontend implementation
+- ### frontend implementation
 - testing
 - Fast release strategy
 # Version 0.5.x -> 0.6.x
